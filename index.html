@@ -177,7 +177,7 @@
     const REVISION_CALENDARIO = "2026-12-03-v3";
     const regalosIncompletos = contenidos.filter(c =>
       !c.titulo || !c.titulo.trim() || !c.texto || !c.texto.trim() ||
-      /\\[(?:RECUERDO|TEXTO|FOTO):/i.test(c.texto) ||
+      /\[(?:RECUERDO|TEXTO|FOTO):/i.test(c.texto) ||
       /Aquí irá|escribe qué y por qué/i.test(c.texto)
     );
     const diasEsperados = Array.from({ length: 24 }, (_, i) => i + 1);
