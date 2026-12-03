@@ -174,14 +174,22 @@
     ];
 
     // Revisión de integridad: ningún regalo debe mostrar textos de plantilla o quedar vacío.
-    const REVISION_CALENDARIO = "2026-12-03-v2";
+    const REVISION_CALENDARIO = "2026-12-03-v3";
     const regalosIncompletos = contenidos.filter(c =>
       !c.titulo || !c.titulo.trim() || !c.texto || !c.texto.trim() ||
       /\\[(?:RECUERDO|TEXTO|FOTO):/i.test(c.texto) ||
       /Aquí irá|escribe qué y por qué/i.test(c.texto)
     );
-    if (regalosIncompletos.length) {
-      console.error("Hay regalos pendientes de completar:", regalosIncompletos.map(c => c.dia));
+    const diasEsperados = Array.from({ length: 24 }, (_, i) => i + 1);
+    const diasPresentes = contenidos.map(c => c.dia);
+    const diasFaltantes = diasEsperados.filter(d => !diasPresentes.includes(d));
+    const diasDuplicados = diasPresentes.filter((d, i) => diasPresentes.indexOf(d) !== i);
+    if (regalosIncompletos.length || diasFaltantes.length || diasDuplicados.length) {
+      console.error("Revisión del calendario:", {
+        regalosIncompletos: regalosIncompletos.map(c => c.dia),
+        diasFaltantes,
+        diasDuplicados
+      });
     }
 
     const ordenVisual = [8, 3, 14, 1, 19, 6, 11, 22, 4, 16, 9, 2, 21, 13, 5, 18, 10, 23, 7, 15, 20, 12, 17, 24];
