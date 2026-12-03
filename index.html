@@ -82,6 +82,15 @@
     .last-label { position: absolute; z-index: 3; top: 14px; left: 50%; transform: translateX(-50%); width: 100%; text-align: center; font-size: .62rem; letter-spacing: .16em; font-weight: 700; color: #ffffff; text-shadow: 0 1px 3px #163e68; }
     .signature { position: absolute; z-index: 5; right: -2px; bottom: 0; transform: rotate(-5deg); padding: 9px 13px; color: #12365d; background: linear-gradient(110deg,#eaf4ff,#8ebbe5,#d7eaff); box-shadow: 0 4px 12px #03142b77; font: 600 .72rem "Playfair Display",serif; }
     .hint { text-align: center; color: #c5dcf5; font-size: .7rem; line-height: 1.6; margin-top: 14px; }
+    .all-messages { margin: 34px 0 12px; }
+    .all-messages h2 { margin: 0 0 18px; text-align: center; color: #eaf3ff; font: 500 1.8rem "Playfair Display",serif; }
+    .all-messages-intro { margin: 0 auto 20px; max-width: 520px; text-align: center; color: #c5dcf5; font-size: .78rem; line-height: 1.7; }
+    .day-notes { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .day-note { padding: 17px 18px; border: 1px solid #c7d8ec66; border-radius: 13px; background: linear-gradient(135deg,#164a7bdb,#09294fe8); box-shadow: 0 6px 18px #03142b44; }
+    .day-note h3 { margin: 0 0 8px; color: #dcecff; font: 600 1.12rem "Playfair Display",serif; }
+    .day-note p { margin: 0; color: #e3efff; font-size: .82rem; line-height: 1.75; white-space: pre-line; }
+    @media (min-width: 560px) { .day-notes { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
     .shake { animation: shake .38s ease; }
     @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-5px) rotate(-1deg); } 40%,80% { transform: translateX(5px) rotate(1deg); } }
     .unwrap { animation: unwrap .65s ease forwards; pointer-events: none; }
@@ -122,6 +131,11 @@
       <div class="signature">Hecho por Diego ❤️</div>
     </section>
     <p class="hint">Cada regalo guarda algo distinto. Vuelve cada día para descubrir el siguiente. ✨</p>
+    <section class="all-messages" aria-label="Todos los mensajes del calendario">
+      <h2>24 pequeñas sorpresas para ti</h2>
+      <p class="all-messages-intro">Aquí puedes leer todos los mensajes del calendario, día por día. ❤️</p>
+      <div class="day-notes" id="allMessages"></div>
+    </section>
     <footer>Con cariño, para que la espera también sea parte de la magia.</footer>
   </main>
 
@@ -231,6 +245,20 @@
         calendar.appendChild(b);
       });
     }
+    function mostrarTodosLosMensajes() {
+      const contenedor = document.getElementById("allMessages");
+      contenidos.slice().sort((a, b) => a.dia - b.dia).forEach(contenido => {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "day-note";
+        const titulo = document.createElement("h3");
+        titulo.textContent = "Día " + contenido.dia + " · " + contenido.titulo;
+        const texto = document.createElement("p");
+        texto.textContent = contenido.texto;
+        tarjeta.append(titulo, texto);
+        contenedor.appendChild(tarjeta);
+      });
+    }
+
     function abrirRegalo(dia, boton) {
       if (!estaDesbloqueado(dia)) {
         const dias = Math.max(1, Math.ceil((fechaLocal(dia) - hoyLocal()) / 86400000));
@@ -298,6 +326,7 @@
       el.textContent = `${dias} d · ${String(horas).padStart(2,"0")} h · ${String(minutos).padStart(2,"0")} min · ${String(segundos).padStart(2,"0")} s`;
     }
     construirCalendario();
+    mostrarTodosLosMensajes();
     actualizarCuentaAtras();
     setInterval(actualizarCuentaAtras, 1000);
   </script>
