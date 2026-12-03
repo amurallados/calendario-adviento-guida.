@@ -173,6 +173,17 @@
       { dia: 24, tipo: "mensaje", titulo: "Para ti, Guida ❤️", texto: "Guida:\n\nHe querido preparar este calendario porque me apetecía regalarte algo diferente. No quería que diciembre fuera solamente una cuenta atrás para Navidad, sino veinticuatro pequeñas ocasiones para sacarte una sonrisa.\n\nEn cada casilla hay un detalle, una idea o una excusa para compartir tiempo. Algunas cosas son sencillas; otras quizá nos lleven a crear recuerdos nuevos. Y, si algo deseo, es que nunca nos falten las ganas de seguir descubriéndonos, de reírnos juntos y de disfrutar de los momentos que nos toque vivir.\n\nGracias por tu forma de ser, por las conversaciones, por las sonrisas y por todo lo bonito que ha ido apareciendo. No sé qué traerá el futuro, pero sí sé que me hace ilusión seguir construyendo momentos contigo, sin prisas y de verdad.\n\nFeliz Nochebuena. Que esta sorpresa te recuerde lo especial que eres para mí.\n\nCon todo mi cariño,\nDiego ❤️", imagen: "", enlace: "" }
     ];
 
+    // Revisión de integridad: ningún regalo debe mostrar textos de plantilla o quedar vacío.
+    const REVISION_CALENDARIO = "2026-12-03-v2";
+    const regalosIncompletos = contenidos.filter(c =>
+      !c.titulo || !c.titulo.trim() || !c.texto || !c.texto.trim() ||
+      /\\[(?:RECUERDO|TEXTO|FOTO):/i.test(c.texto) ||
+      /Aquí irá|escribe qué y por qué/i.test(c.texto)
+    );
+    if (regalosIncompletos.length) {
+      console.error("Hay regalos pendientes de completar:", regalosIncompletos.map(c => c.dia));
+    }
+
     const ordenVisual = [8, 3, 14, 1, 19, 6, 11, 22, 4, 16, 9, 2, 21, 13, 5, 18, 10, 23, 7, 15, 20, 12, 17, 24];
     const calendar = document.getElementById("calendar");
     const toast = document.getElementById("toast");
